@@ -1,0 +1,158 @@
+:root {
+    --pink-tulip: #ff69b4; /* Rosa fuerte y vibrante */
+    --soft-pink: #f8c0d5; /* Rosa pálido para el fondo */
+    --text-color: #333333; /* Texto oscuro para contraste */
+    --sparkle-color: #ffd700; /* Dorado brillante para los destellos */
+}
+
+/* Base de la escena */
+body {
+    margin: 0;
+    overflow: hidden; /* Evita barras de desplazamiento */
+    height: 100vh;
+    font-family: 'Garamond', serif; /* Fuente elegante */
+    /* Fondo suave de degradado */
+    background: linear-gradient(to bottom right, #ffffff, var(--soft-pink) 70%); 
+    color: var(--text-color);
+}
+
+.scene-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* MENSAJE CENTRAL (El corazón del proyecto) */
+.central-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 20; 
+    max-width: 80%;
+    opacity: 0; 
+    /* Aparece con animación de escala */
+    animation: fadeInScale 2s forwards 1s; 
+}
+
+#main-title {
+    font-size: 4em;
+    color: var(--pink-tulip);
+    /* Sombra suave para un efecto flotante */
+    text-shadow: 2px 2px 8px rgba(255, 105, 180, 0.6);
+    margin-bottom: 0.2em;
+}
+
+#conmovedora-frase {
+    font-size: 1.8em;
+    font-style: italic;
+    color: var(--text-color);
+    line-height: 1.4;
+}
+
+/* ESTILO DE LOS TULIPANES (Flotantes) */
+.tulip {
+    position: absolute;
+    font-size: 3.5em; 
+    color: var(--pink-tulip);
+    text-shadow: 0 0 10px var(--pink-tulip);
+    opacity: 0.7;
+    /* Flota lentamente */
+    animation: tulipFloat 15s infinite ease-in-out alternate;
+    z-index: 5;
+}
+
+/* LLUVIA DE TEXTOS DE CARIÑO */
+.text-rain {
+    position: absolute;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--pink-tulip);
+    opacity: 0; 
+    /* Cae y se disuelve */
+    animation: rainDrop 5s forwards; 
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* --- ESTILO DE LOS DESTELLOS Y BRILLOS QUE CAEN --- */
+.sparkle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background-color: var(--sparkle-color);
+    /* Sombra intensa para el brillo */
+    box-shadow: 0 0 5px var(--sparkle-color), 0 0 10px rgba(255, 215, 0, 0.5); 
+    opacity: 0;
+    /* Animación de caída (6s) y brillo pulsante (1.2s) */
+    animation: sparkleRain 6s forwards, sparkleGlow 1.2s infinite alternate;
+    z-index: 1; /* Detrás del resto del contenido */
+}
+
+
+/* --- ANIMACIONES --- */
+
+/* Animación de aparición del mensaje central */
+@keyframes fadeInScale {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Animación de flotación de tulipanes */
+@keyframes tulipFloat {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(5deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* Animación de caída de los textos */
+@keyframes rainDrop {
+    0% { opacity: 0; transform: translateY(0); }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(100vh); }
+}
+
+/* Animación de CAÍDA Y DISOLUCIÓN de los destellos */
+@keyframes sparkleRain {
+    0% { opacity: 0; transform: translateY(-5vh); } /* Empieza fuera de pantalla */
+    5% { opacity: 0.9; } /* Aparece el brillo (de la nada) */
+    95% { opacity: 0.9; }
+    100% { opacity: 0; transform: translateY(105vh); } /* Cae fuera de pantalla */
+}
+
+/* Animación de pulsación para el brillo */
+@keyframes sparkleGlow {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(1.5); opacity: 1; }
+}
+
+
+/* --- RESPONSIVE DESIGN (Compatibilidad con Celular) --- */
+
+@media (max-width: 600px) {
+    /* Ajustes para pantallas pequeñas (celulares) */
+    
+    .central-message {
+        width: 90%; 
+        padding: 10px;
+    }
+
+    #main-title {
+        font-size: 2.5em; /* Título más pequeño */
+    }
+
+    #conmovedora-frase {
+        font-size: 1.2em; /* Frase más pequeña */
+    }
+
+    .tulip {
+        font-size: 2em; /* Tulipanes más pequeños */
+    }
+
+    .text-rain {
+        font-size: 0.8em; /* Textos más pequeños */
+    }
+}
